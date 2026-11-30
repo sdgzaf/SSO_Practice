@@ -1,0 +1,48 @@
+{
+  "realm": "sso-demo",
+  "enabled": true,
+  "displayName": "SSO Practice",
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "clients": [
+    {
+      "clientId": "service-a",
+      "name": "Service A - Course Portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "demo-service-a-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5001/*"],
+      "webOrigins": ["http://localhost:5001"],
+      "attributes": {"post.logout.redirect.uris": "http://localhost:5001/*"}
+    },
+    {
+      "clientId": "service-b",
+      "name": "Service B - Library Portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "demo-service-b-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5002/*"],
+      "webOrigins": ["http://localhost:5002"],
+      "attributes": {"post.logout.redirect.uris": "http://localhost:5002/*"}
+    }
+  ],
+  "users": [
+    {
+      "username": "student",
+      "enabled": true,
+      "email": "student@example.test",
+      "emailVerified": true,
+      "firstName": "SSO",
+      "lastName": "Student",
+      "credentials": [
+        {"type": "password", "value": "student123", "temporary": false}
+      ]
+    }
+  ]
+}
